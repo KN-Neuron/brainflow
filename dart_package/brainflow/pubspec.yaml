@@ -1,0 +1,14 @@
+name: brainflow
+description: Dart FFI bindings for BrainFlow (BoardShim, DataFilter, MLModel).
+version: 0.1.0
+homepage: https://brainflow.org
+repository: https://github.com/brainflow-dev/brainflow
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  ffi: ^2.1.2
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.8
