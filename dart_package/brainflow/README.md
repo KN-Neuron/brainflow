@@ -54,3 +54,15 @@ void main() {
   print('rows=${data.length}, cols=${data.first.length}');
 }
 ```
+
+## Testing Parity
+
+The Dart package follows the same testing pattern as the other BrainFlow bindings: keep a small pure-language test surface for serialization and constants, then rely on the native examples for end-to-end board access.
+
+- Python: `python_package/examples/tests/serialization.py` exercises `BoardShim` and `DataFilter.write_file/read_file`.
+- Java: `java_package/brainflow/src/main/java/brainflow/examples/Serialization.java` does the same flow.
+- C++: `cpp_package/examples/signal_processing/src/serialization.cpp` mirrors the same board-to-file round trip.
+- Matlab: `matlab_package/brainflow/BoardShim.m` exposes the same getters, with 1-based channel index adjustments in the wrapper.
+- Dart: `test/models_test.dart` and `test/parity_test.dart` verify JSON serialization and BrainFlow constant parity without needing a native board attached.
+
+The Dart example `example/synthetic_board.dart` is the closest equivalent to the native serialization demos in the other bindings.

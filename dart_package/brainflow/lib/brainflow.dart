@@ -1,5 +1,3 @@
-library brainflow;
-
 export 'src/board_shim.dart';
 export 'src/brainflow_exception.dart';
 export 'src/data_filter.dart';

@@ -19,7 +19,7 @@ Future<void> main() async {
     final rows = data.length;
     final cols = rows > 0 ? data.first.length : 0;
 
-    stdout.writeln('Collected matrix shape: ${rows} x ${cols}');
+    stdout.writeln('Collected matrix shape: $rows x $cols');
     stdout.writeln('Board version: ${BoardShim.getVersion()}');
   } finally {
     try {
