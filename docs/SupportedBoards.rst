@@ -1581,3 +1581,59 @@ Common sensor bits:
 - :code:`0x000008`, EXG2 24-bit
 - :code:`0x000004`, GSR, exposed as EDA
 - :code:`0x002000`, battery
+
+BrainAccess Halo (WiFi firmware)
+--------------------------------
+
+Halo UDP
+~~~~~~~~
+
+The BrainAccess Halo headband (ADS1299, 4 EEG channels) flashed with the open WiFi/UDP firmware
+from the ads1299_halo project. This board does not work with the vendor Bluetooth firmware.
+
+BrainFlow sends a :code:`HELO` datagram to the headset's UDP port and the headset streams EEG and
+telemetry back. Only one receiver gets the stream at a time: the last one that said hello.
+
+To create such board you need to specify the following board ID and fields of BrainFlowInputParams
+object:
+
+- :code:`BoardIds.HALO_UDP_BOARD`
+- *optional:* :code:`ip_address`, IP address or host name of the headset, default is
+  :code:`halo.local` (resolved by the system mDNS resolver). When the headset runs its fallback
+  access point, use :code:`192.168.4.1`
+- *optional:* :code:`ip_port`, UDP port of the headset, default is 3333
+- *optional:* :code:`timeout`, timeout in seconds to wait for the headset in
+  :code:`prepare_session`, default is 5sec
+
+Initialization Example:
+
+.. code-block:: python
+
+    params = BrainFlowInputParams()
+    params.ip_address = "halo.local"
+    board = BoardShim(BoardIds.HALO_UDP_BOARD, params)
+
+Supported platforms:
+
+- Windows
+- Linux
+- MacOS
+- Devices like Raspberry Pi
+
+Available :ref:`presets-label`:
+
+- :code:`BrainFlowPresets.DEFAULT_PRESET`, 250 Hz, it contains EEG data in uV (Fp1, Fp2, O1, O2,
+  referenced to Fpz) and one lead-off flag per electrode in other channels (1 means no contact).
+  Package num is the headset's sample counter, so gaps show lost samples.
+- :code:`BrainFlowPresets.AUXILIARY_PRESET`, 20 Hz, it contains accelerometer data in g, battery
+  state of charge in %, and in other channels battery voltage (mV), battery current (mA, negative
+  while discharging), battery health (%), fuel gauge flags, applied PGA gain and mode flags (bit 0
+  impedance mode, bit 1 contact detection).
+
+Commands for :code:`config_board`, also accepted before :code:`start_stream`:
+
+- :code:`gain:<1|2|4|6|8|12|24>`, PGA gain for all channels, default is 24. EEG data is scaled with
+  the gain the headset reports as applied.
+- :code:`impedance:on` and :code:`impedance:off`, impedance mode: the headset drives a 6 nA test
+  current at 31.25 Hz (sampling rate / 8) through the electrodes.
+- :code:`get_gain`, returns the gain in use.

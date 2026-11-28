@@ -1217,6 +1217,30 @@ BrainFlowBoards::BrainFlowBoards()
         {"battery_channel", 16},
         {"other_channels", {17}}
     };
+    brainflow_boards_json["boards"]["69"]["default"] =
+    {
+        {"name", "HaloUDP"},
+        {"sampling_rate", 250},
+        {"package_num_channel", 0},
+        {"timestamp_channel", 9},
+        {"marker_channel", 10},
+        {"num_rows", 11},
+        {"eeg_channels", {1, 2, 3, 4}},
+        {"eeg_names", "Fp1,Fp2,O1,O2"},
+        {"other_channels", {5, 6, 7, 8}} // lead-off flags, 1 = electrode has no contact
+    };
+    brainflow_boards_json["boards"]["69"]["auxiliary"] =
+    {
+        {"name", "HaloUDPAux"},
+        {"sampling_rate", 20},
+        {"package_num_channel", 0},
+        {"timestamp_channel", 11},
+        {"marker_channel", 12},
+        {"num_rows", 13},
+        {"accel_channels", {1, 2, 3}}, // g
+        {"battery_channel", 4}, // state of charge, %
+        {"other_channels", {5, 6, 7, 8, 9, 10}} // mV, mA, health %, gauge flags, gain, mode
+    };
 }
 
 BrainFlowBoards boards_struct;

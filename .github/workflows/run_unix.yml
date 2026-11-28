@@ -351,6 +351,12 @@ jobs:
       run: sudo -H python3 $GITHUB_WORKSPACE/emulator/brainflow_emulator/galea_udp.py $GITHUB_WORKSPACE/cpp_package/examples/get_data/build/brainflow_get_data --board-id 3 --ip-address 127.0.0.1
       env:
         LD_LIBRARY_PATH: ${{ github.workspace }}/installed/lib
+    - name: Halo UDP Cpp
+      run: sudo -H python3 $GITHUB_WORKSPACE/emulator/brainflow_emulator/halo_udp.py $GITHUB_WORKSPACE/cpp_package/examples/get_data/build/brainflow_get_data --board-id 69 --ip-address 127.0.0.1
+      env:
+        LD_LIBRARY_PATH: ${{ github.workspace }}/installed/lib
+    - name: Halo UDP Python
+      run: sudo -H python3 $GITHUB_WORKSPACE/emulator/brainflow_emulator/halo_udp.py python3 $GITHUB_WORKSPACE/python_package/examples/tests/brainflow_get_data.py --board-id 69 --ip-address 127.0.0.1
     - name: Galea Cpp Markers
       run: sudo -H python3 $GITHUB_WORKSPACE/emulator/brainflow_emulator/galea_udp.py $GITHUB_WORKSPACE/cpp_package/examples/get_data/build/markers --board-id 3 --ip-address 127.0.0.1
       env:

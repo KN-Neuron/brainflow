@@ -43,6 +43,7 @@
 #include "ganglion_wifi.h"
 #include "gforce_dual.h"
 #include "gforce_pro.h"
+#include "halo_udp.h"
 #include "json.hpp"
 #include "knight.h"
 #include "knight_imu.h"
@@ -317,6 +318,9 @@ int prepare_session (int board_id, const char *json_brainflow_input_params)
             break;
         case BoardIds::SHIMMER3_BOARD:
             board = std::shared_ptr<Board> (new Shimmer3 (params));
+            break;
+        case BoardIds::HALO_UDP_BOARD:
+            board = std::shared_ptr<Board> (new HaloUDP (params));
             break;
         default:
             return (int)BrainFlowExitCodes::UNSUPPORTED_BOARD_ERROR;
